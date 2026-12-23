@@ -1,0 +1,45 @@
+{
+ "vendor_name": "Kod Lale Restaurant",
+ "vendor_tax_id": "109876501",
+ "document_number": "33311/2026",
+ "issue_date": "2026-12-01",
+ "currency": "EUR",
+ "total": 18.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "Chicken soup",
+   "amount": 3.25,
+   "category": "meal",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  },
+  {
+   "description": "Burger patty with side dish",
+   "amount": 10.69,
+   "category": "meal",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  },
+  {
+   "description": "Apple juice 0.25 l",
+   "amount": 4.06,
+   "category": "meal",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  }
+ ],
+ "purpose_is_clear": true,
+ "client_meal": false,
+ "client_name": "",
+ "description_matches_document": true,
+ "private_use": false,
+ "concern": "",
+ "explanation": "This is a restaurant receipt for a meal containing soup, a burger, and juice."
+}

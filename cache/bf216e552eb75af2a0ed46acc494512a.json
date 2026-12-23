@@ -1,0 +1,27 @@
+{
+ "vendor_name": "Travel Tech d.o.o.",
+ "vendor_tax_id": "105566778",
+ "document_number": "39597/2026",
+ "issue_date": "2026-12-03",
+ "currency": "EUR",
+ "total": 80.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "License: project management software, 1 user, 12 months",
+   "amount": 80.0,
+   "category": "software",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  }
+ ],
+ "purpose_is_clear": true,
+ "client_meal": false,
+ "client_name": "",
+ "description_matches_document": true,
+ "private_use": false,
+ "concern": "",
+ "explanation": "This document is an invoice for a 12-month project management software license."
+}

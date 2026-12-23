@@ -19,11 +19,24 @@ Requires Python 3.9+. No packages to install.
 python -m expense_pipeline              # 40 documents, about 4 minutes on the free tier
 python -m expense_pipeline --replay     # offline, from cached model answers, no key needed
 python -m expense_pipeline --no-cache   # ask the model again
-python -m unittest -v                   # rule, rate limit and retry tests
+python -m unittest -v                   # rules, retries, failures, offline regression
 python -m evals.evaluate results.csv    # compare with hand-labelled expectations
 ```
 
 Use `py` instead of `python` on Windows if needed. `--help` lists all options.
+
+## Project structure
+
+| Path | Responsibility |
+|---|---|
+| `expense_pipeline/loader.py` | read and validate `claims.csv` |
+| `expense_pipeline/llm.py` | Gemini client: rate limit, retries, structured output |
+| `expense_pipeline/extractor.py` | prompt, schema, answer validation, cache |
+| `expense_pipeline/policy.py` | one function per policy rule |
+| `expense_pipeline/policy_config.py` | limits and categories |
+| `expense_pipeline/crosscheck.py` | duplicates and refunds across claims |
+| `expense_pipeline/pipeline.py` | orchestration and outputs |
+| `tests/`, `evals/` | unit tests, offline regression, labelled expectations |
 
 ## Model and why
 
@@ -51,7 +64,7 @@ clearly broken) > review (a human has to judge) > approval (no finding at all).
 | Model (understanding) | Code (deterministic) |
 |---|---|
 | line items and their categories | limits and their boundaries |
-| alcohol / personal item flags | amount match, per-night price |
+| alcohol, personal item and private use flags | amount match, per-night price |
 | is the business purpose clear | duplicates and refunds |
 | does the description fit the document | final decision and reasoning text |
 | something implausible (time, date) | |
@@ -67,7 +80,9 @@ clearly broken) > review (a human has to judge) > approval (no finding at all).
   schema, description and PDF, so any change invalidates exactly what it should.
 - *Money* is `Decimal`, never float.
 - *Untrusted input.* Documents and descriptions are passed as data; the model has no field in
-  which to approve anything. The claimed amount is not sent to it, so it cannot be anchored by it.
+  which to approve anything. Injected text could still distort the extracted facts, which the
+  amount and line-sum checks only partly catch. The claimed amount is not sent to the model, so
+  it cannot be anchored by it.
 - *Auditability.* `output/audit.json` records the extracted facts and every rule that fired.
 
 ## Interpretations of the policy
@@ -82,26 +97,30 @@ The policy leaves some cases open. These are explicit choices, easy to change:
 | Mixed with alcohol / personal items | MANUAL_REVIEW | a person deducts that part |
 | Hotel bill with dinner and parking | rules applied per line | 120 EUR is a per-night limit |
 | Public transport | no purpose check | rule 2 says "always approved" |
+| Meal for several people | limit applies per claim | the policy gives no per-person limit |
+| Private use (e.g. taxi to a party) | REJECTED | rules 2 and 6 |
+| Foreign currency | MANUAL_REVIEW, claimed EUR kept | no exchange rates; limits are in EUR |
 | Invoice later refunded by a credit note | MANUAL_REVIEW | paying it could mean paying nothing spent |
 | `other` category over 200 EUR | MANUAL_REVIEW | conservative reading of rule 4 |
 
 ## Result of the committed run
 
-The live run with `gemini-flash-lite-latest` matched the hand labels on 40/40 decisions,
-amounts and categories, and recovered from several HTTP 503 responses on its own.
-This is not proof of generalisation: the labels and the prompt were written for this same
-set of documents.
+`results.csv` matches the hand labels on all 40 decisions, amounts and categories. This is not
+proof of generalisation: the labels and the prompt were written for this same set of documents.
 
 ## Protection against regressions (bonus)
 
-Already here: unit tests on every limit boundary (no network), and `evals/expected.csv`, a
-labelled set of all 40 claims checked by `evals/evaluate.py` (non-zero exit on any difference,
-with wrong approvals highlighted, since they cost money).
+Implemented:
 
-To change the prompt or model: run with `--no-cache`, run the evaluation, and accept the change
-only with zero new wrong approvals and no drop in decision accuracy. Next steps would be to run
-it in CI using cached answers, repeat live runs several times to measure instability, and add
-every case a reviewer overrides to the labelled set.
+- unit tests on the limit boundaries, retries and failure handling (no network),
+- `tests/test_regression.py` replays the committed model answers and compares every claim with
+  `evals/expected.csv`, so a change in the rules that alters any decision fails the tests without needing an API key.
+
+To change the prompt or model: run with `--no-cache` (or delete `cache/`, since a new prompt
+does not reuse old answers), run `python -m evals.evaluate results.csv`, and accept the change
+only with zero new wrong approvals, which the script highlights because they cost money.
+Commit the new cache with the change. Next steps would be repeating live runs to measure how
+stable the model is, and adding every case a reviewer overrides to the labelled set.
 
 ## What I would improve with more time
 

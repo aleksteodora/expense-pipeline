@@ -1,0 +1,27 @@
+{
+ "vendor_name": "Voznja Car Dealership Ltd",
+ "vendor_tax_id": "104433221",
+ "document_number": "46225/2026",
+ "issue_date": "2026-12-09",
+ "currency": "EUR",
+ "total": 120.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "Workshop room rental, 1 day",
+   "amount": 120.0,
+   "category": "services",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  }
+ ],
+ "purpose_is_clear": true,
+ "client_meal": false,
+ "client_name": "",
+ "description_matches_document": true,
+ "private_use": false,
+ "concern": "",
+ "explanation": "This is an invoice for a workshop room rental from a car dealership."
+}

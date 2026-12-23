@@ -1,0 +1,27 @@
+{
+ "vendor_name": "Hotel Alpenblick",
+ "vendor_tax_id": "ATU12345678",
+ "document_number": "86182/2026",
+ "issue_date": "2026-12-11",
+ "currency": "EUR",
+ "total": 115.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "Single room, 1 night (10.12-11.12)",
+   "amount": 115.0,
+   "category": "accommodation",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 1
+  }
+ ],
+ "purpose_is_clear": true,
+ "client_meal": false,
+ "client_name": "",
+ "description_matches_document": true,
+ "private_use": false,
+ "concern": "",
+ "explanation": "This document is an invoice from Hotel Alpenblick for a one-night hotel stay in Vienna."
+}

@@ -17,6 +17,7 @@ def facts(items, **overrides):
                   total=sum(i.amount for i in items), is_credit_note=False,
                   line_items=items, purpose_is_clear=True, client_meal=False,
                   client_name="", description_matches_document=True, concern="",
+                  private_use=False,
                   explanation="x")
     values.update(overrides)
     return Facts(**values)
@@ -62,6 +63,15 @@ class PolicyBoundaries(unittest.TestCase):
         ride = lambda mode: facts([item(9, "transport", mode)], purpose_is_clear=False)
         self.assertEqual(outcome(ride("public")), A)
         self.assertEqual(outcome(ride("taxi")), R)
+
+
+    def test_private_use_is_rejected(self):
+        ride = facts([item(14, "transport", "taxi")], private_use=True)
+        self.assertEqual(outcome(ride), R)
+
+    def test_foreign_currency_is_not_compared_with_eur_limits(self):
+        dinner = facts([item(3000)], currency="RSD")
+        self.assertEqual(outcome(dinner, claimed=25), M)
 
 
 class CrossChecks(unittest.TestCase):

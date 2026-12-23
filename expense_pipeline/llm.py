@@ -27,6 +27,10 @@ class FatalLLMError(LLMError):
     """Configuration problem (bad key or model). Continuing is pointless."""
 
 
+class InvalidResponse(LLMError):
+    """The model answered, but the answer cannot be used. Worth asking once more."""
+
+
 class RateLimiter:
     """Sliding window: at most `max_calls` in any `period` seconds."""
 
@@ -73,7 +77,7 @@ class GeminiClient:
             parts = payload["candidates"][0]["content"]["parts"]
             return json.loads("".join(p.get("text", "") for p in parts))
         except (KeyError, IndexError, TypeError, ValueError) as exc:
-            raise LLMError(f"unusable model response: {exc!r}") from exc
+            raise InvalidResponse(f"unusable model response: {exc!r}") from exc
 
     def _post(self, body: bytes) -> dict:
         last_error = "unknown error"
@@ -97,8 +101,7 @@ class GeminiClient:
                 if exc.code not in RETRYABLE_STATUS:
                     raise LLMError(f"HTTP {exc.code}: {detail[:200]}") from exc
                 retry_after = _retry_delay(exc, detail)
-            except (urllib.error.URLError, http.client.HTTPException,
-                    TimeoutError, ConnectionError, ValueError) as exc:
+            except (OSError, http.client.HTTPException, ValueError) as exc:
                 last_error = type(exc).__name__
             if attempt < self.max_attempts:
                 # Exponential backoff with jitter; the server's hint wins if longer.

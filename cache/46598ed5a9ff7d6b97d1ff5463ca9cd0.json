@@ -1,0 +1,27 @@
+{
+ "vendor_name": "TechShop d.o.o.",
+ "vendor_tax_id": "108221344",
+ "document_number": "97046/2026",
+ "issue_date": "2026-12-10",
+ "currency": "EUR",
+ "total": 450.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "14\" laptop, 16 GB RAM, 512 GB SSD",
+   "amount": 450.0,
+   "category": "equipment",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  }
+ ],
+ "purpose_is_clear": true,
+ "client_meal": false,
+ "client_name": "",
+ "description_matches_document": true,
+ "private_use": false,
+ "concern": "",
+ "explanation": "This document is a receipt for the purchase of a 14\" laptop from TechShop d.o.o."
+}

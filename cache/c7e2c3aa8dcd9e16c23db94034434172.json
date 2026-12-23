@@ -1,0 +1,36 @@
+{
+ "vendor_name": "Gaming World d.o.o.",
+ "vendor_tax_id": "106677889",
+ "document_number": "98778/2026",
+ "issue_date": "2026-12-14",
+ "currency": "EUR",
+ "total": 90.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "Wireless game controller",
+   "amount": 60.0,
+   "category": "equipment",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": true,
+   "nights": 0
+  },
+  {
+   "description": "Video game, sports simulation",
+   "amount": 30.0,
+   "category": "other",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": true,
+   "nights": 0
+  }
+ ],
+ "purpose_is_clear": false,
+ "client_meal": false,
+ "client_name": "",
+ "description_matches_document": false,
+ "private_use": true,
+ "concern": "The receipt lists a game controller and a video game, while the description states it was for a headset for online meetings.",
+ "explanation": "This document is a retail receipt from Gaming World d.o.o. for a wireless game controller and a sports simulation video game."
+}

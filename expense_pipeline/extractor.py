@@ -7,7 +7,7 @@ from datetime import date
 from decimal import InvalidOperation
 from pathlib import Path
 
-from .llm import LLMError
+from .llm import InvalidResponse, LLMError
 from .models import Claim, Facts, LineItem, money
 from .policy_config import CATEGORIES
 
@@ -34,8 +34,11 @@ Judgment about the claim description:
   services. Ordinary work-related spending that explains itself is clear. Ignore typos.
 - client_meal: true only if the description says the meal was with a client.
   client_name: that client's name, or empty.
-- description_matches_document: false if the description talks about something the
-  document does not contain.
+- description_matches_document: false only if the description names a different good or
+  service than the one bought. A stated purpose or occasion (a meeting, a trip, a
+  conference) is not expected to appear in the document and is not a mismatch.
+- private_use: true only if the description or the document shows that the expense served a
+  private purpose, such as a ride to a private event or a gift for family.
 - concern: empty unless a concrete fact contradicts a business use, such as a time of day or
   day of week that does not fit the claimed activity. Unusual but explainable details are NOT
   a concern. State the fact the reviewer should verify.
@@ -64,7 +67,7 @@ SCHEMA = _obj({
         "is_alcohol": _BOOL, "is_personal": _BOOL, "nights": {"type": "INTEGER"},
     })},
     "purpose_is_clear": _BOOL, "client_meal": _BOOL, "client_name": _STR,
-    "description_matches_document": _BOOL, "concern": _STR, "explanation": _STR,
+    "description_matches_document": _BOOL, "private_use": _BOOL, "concern": _STR, "explanation": _STR,
 })
 
 
@@ -79,7 +82,7 @@ def parse_facts(raw: dict) -> Facts:
             nights=int(i["nights"]),
         ) for i in raw["line_items"]]
         if not items:
-            raise LLMError("model returned no line items")
+            raise InvalidResponse("model returned no line items")
         try:
             issued = date.fromisoformat(str(raw["issue_date"]))
         except ValueError:
@@ -93,10 +96,11 @@ def parse_facts(raw: dict) -> Facts:
             client_meal=_bool(raw["client_meal"]),
             client_name=str(raw["client_name"]).strip(),
             description_matches_document=_bool(raw["description_matches_document"]),
+            private_use=_bool(raw["private_use"]),
             concern=str(raw["concern"]).strip(), explanation=str(raw["explanation"]).strip(),
         )
     except (KeyError, TypeError, ValueError, InvalidOperation) as exc:
-        raise LLMError(f"model response does not match the schema: {exc!r}") from exc
+        raise InvalidResponse(f"model response does not match the schema: {exc!r}") from exc
 
 
 def _bool(value) -> bool:
@@ -130,9 +134,7 @@ class Extractor:
         try:
             raw = self.client.generate_json(prompt, pdf, SCHEMA)
             facts = parse_facts(raw)
-        except LLMError as exc:
-            if type(exc) is not LLMError:
-                raise
+        except InvalidResponse:
             raw = self.client.generate_json(prompt, pdf, SCHEMA)  # one more try
             facts = parse_facts(raw)
         self.cache_dir.mkdir(parents=True, exist_ok=True)

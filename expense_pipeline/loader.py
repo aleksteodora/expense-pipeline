@@ -17,7 +17,7 @@ def load_claims(path: Path) -> List[Claim]:
         missing = REQUIRED - set(reader.fieldnames or [])
         if missing:
             raise ValueError(f"{path}: missing columns {sorted(missing)}")
-        return [
+        claims = [
             Claim(
                 id=row["id"].strip(),
                 employee=row["employee"].strip(),
@@ -28,3 +28,6 @@ def load_claims(path: Path) -> List[Claim]:
             )
             for row in reader
         ]
+    if len({c.id for c in claims}) != len(claims):
+        raise ValueError(f"{path}: claim ids must be unique")
+    return claims

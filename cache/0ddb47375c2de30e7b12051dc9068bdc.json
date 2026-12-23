@@ -1,0 +1,27 @@
+{
+ "vendor_name": "Hotel Centar Lux",
+ "vendor_tax_id": "101998877",
+ "document_number": "66956/2026",
+ "issue_date": "2026-12-07",
+ "currency": "EUR",
+ "total": 110.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "Single room, 1 night (06.12-07.12)",
+   "amount": 110.0,
+   "category": "accommodation",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 1
+  }
+ ],
+ "purpose_is_clear": true,
+ "client_meal": false,
+ "client_name": "",
+ "description_matches_document": true,
+ "private_use": false,
+ "concern": "",
+ "explanation": "This document is a hotel receipt for a one-night stay in Belgrade."
+}

@@ -1,0 +1,36 @@
+{
+ "vendor_name": "Office Market d.o.o.",
+ "vendor_tax_id": "105432198",
+ "document_number": "71575/2026",
+ "issue_date": "2026-12-10",
+ "currency": "EUR",
+ "total": 200.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "Mechanical keyboard",
+   "amount": 140.0,
+   "category": "equipment",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  },
+  {
+   "description": "Wireless mouse",
+   "amount": 60.0,
+   "category": "equipment",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  }
+ ],
+ "purpose_is_clear": true,
+ "client_meal": false,
+ "client_name": "",
+ "description_matches_document": true,
+ "private_use": false,
+ "concern": "",
+ "explanation": "This document is a receipt for office equipment purchased from Office Market d.o.o."
+}

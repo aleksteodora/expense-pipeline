@@ -44,7 +44,9 @@ def run(claims: List[Claim], documents: Path, extractor,
         f = facts[claim.id]
         findings = extra.get(claim.id, []) + evaluate(claim, f)
         findings.sort(key=lambda item: -item.severity)
-        results.append(Result(claim, main_category(f), f.total, decide(findings),
+        # A foreign-currency total is not an EUR amount; keep the claimed EUR figure.
+        amount = f.total if f.currency == "EUR" else claim.amount_eur
+        results.append(Result(claim, main_category(f), amount, decide(findings),
                               explain(f, findings), findings, f))
     return results
 
@@ -59,10 +61,10 @@ def _read_document(documents: Path, name: str) -> bytes:
 def explain(facts: Facts, findings: List[Finding]) -> str:
     """Built from the rules that fired, so the text can never contradict the decision."""
     if findings:
-        # Only the findings that determined the decision, each sentence once.
-        top = max(f.severity for f in findings)
-        messages = dict.fromkeys(f.message for f in findings if f.severity == top)
-        return " ".join(list(messages)[:2])
+        # A rejection states why it was rejected. A reviewer gets everything there is to check.
+        if decide(findings) == Decision.REJECTED:
+            findings = [f for f in findings if f.severity == Severity.REJECT]
+        return " ".join(dict.fromkeys(f.message for f in findings))
     text = facts.explanation.rstrip(".")
     return f"{text}. Within policy and matches the claimed amount."
 

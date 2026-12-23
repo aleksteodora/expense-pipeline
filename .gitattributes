@@ -1,0 +1,2 @@
+# Keep input documents byte-identical on every OS (the cache is keyed by their hash).
+*.pdf binary

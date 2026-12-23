@@ -61,6 +61,7 @@ class Facts:
     client_meal: bool
     client_name: str
     description_matches_document: bool
+    private_use: bool
     concern: str
     explanation: str
 

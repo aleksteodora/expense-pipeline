@@ -1,0 +1,45 @@
+{
+ "vendor_name": "Terasa Restaurant",
+ "vendor_tax_id": "107766554",
+ "document_number": "6904/2026",
+ "issue_date": "2026-12-08",
+ "currency": "EUR",
+ "total": 60.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "Grilled sea bass",
+   "amount": 40.0,
+   "category": "meal",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  },
+  {
+   "description": "Seasonal salad",
+   "amount": 10.0,
+   "category": "meal",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  },
+  {
+   "description": "Water 0.75 l",
+   "amount": 10.0,
+   "category": "meal",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  }
+ ],
+ "purpose_is_clear": true,
+ "client_meal": true,
+ "client_name": "Omega Ltd",
+ "description_matches_document": true,
+ "private_use": false,
+ "concern": "",
+ "explanation": "This document is a restaurant receipt for lunch items including sea bass, salad, and water."
+}
