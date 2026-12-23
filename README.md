@@ -33,7 +33,8 @@ Use `py` instead of `python` on Windows if needed. `--help` lists all options.
 | `expense_pipeline/llm.py` | Gemini client: rate limit, retries, structured output |
 | `expense_pipeline/extractor.py` | prompt, schema, answer validation, cache |
 | `expense_pipeline/policy.py` | one function per policy rule |
-| `expense_pipeline/policy_config.py` | limits and categories |
+| `policy.json` | the policy's limits, loaded at start |
+| `expense_pipeline/policy_config.py` | loads the limits, lists categories |
 | `expense_pipeline/crosscheck.py` | duplicates and refunds across claims |
 | `expense_pipeline/pipeline.py` | orchestration and outputs |
 | `tests/`, `evals/` | unit tests, offline regression, labelled expectations |
@@ -85,6 +86,21 @@ clearly broken) > review (a human has to judge) > approval (no finding at all).
   it cannot be anchored by it.
 - *Auditability.* `output/audit.json` records the extracted facts and every rule that fired.
 
+**Where the policy lives.** The numbers are in `policy.json` and can be changed without
+touching code. The logic of each rule is a small function in `policy.py`. The policy text is
+deliberately not handed to the model to apply: the same claim must always get the same
+decision, and every rule must be testable.
+
+## Cases worth a look
+
+| Claims | What happens | Decision |
+|---|---|---|
+| 1 | "Lunch with client", but the receipt is only beer and brandy | REJECTED |
+| 17 | 140 EUR hotel bill is a 110 EUR night plus dinner and parking | APPROVED |
+| 8 and 23, 21 and 25 | the same receipt under two file names | MANUAL_REVIEW |
+| 33 | "business meeting" taxi at 03:10 on a Saturday | MANUAL_REVIEW |
+| 38 and 35 | an invoice that a later credit note refunds | MANUAL_REVIEW |
+
 ## Interpretations of the policy
 
 The policy leaves some cases open. These are explicit choices, easy to change:
@@ -100,7 +116,7 @@ The policy leaves some cases open. These are explicit choices, easy to change:
 | Meal for several people | limit applies per claim | the policy gives no per-person limit |
 | Private use (e.g. taxi to a party) | REJECTED | rules 2 and 6 |
 | Foreign currency | MANUAL_REVIEW, claimed EUR kept | no exchange rates; limits are in EUR |
-| Invoice later refunded by a credit note | MANUAL_REVIEW | paying it could mean paying nothing spent |
+| Invoice later refunded by a credit note | MANUAL_REVIEW | the money may already have been returned |
 | `other` category over 200 EUR | MANUAL_REVIEW | conservative reading of rule 4 |
 
 ## Result of the committed run

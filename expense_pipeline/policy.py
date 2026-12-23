@@ -31,6 +31,34 @@ def _public_only(facts: Facts) -> bool:
     return all(item.transport_mode == "public" for item in facts.line_items)
 
 
+def _meal_limit(facts: Facts) -> Decimal:
+    named_client = facts.client_meal and bool(facts.client_name)
+    return cfg.CLIENT_MEAL_LIMIT if named_client else cfg.MEAL_LIMIT
+
+
+def _capped_total(facts: Facts) -> Decimal:
+    totals = category_totals(facts)
+    return sum((totals.get(c, Decimal(0)) for c in cfg.CAPPED_CATEGORIES), Decimal(0))
+
+
+def approval_basis(facts: Facts) -> str:
+    """Which checks an approved expense passed, in words a reviewer can verify."""
+    parts = []
+    if _public_only(facts):
+        parts.append("public transport, which is always allowed")
+    elif any(i.transport_mode == "taxi" for i in facts.line_items):
+        parts.append("taxi used for business")
+    parts += [f"{i.amount / i.nights:.2f} EUR per night (limit {cfg.NIGHT_LIMIT})"
+              for i in facts.line_items if i.category == "accommodation" and i.nights > 0]
+    meal = category_totals(facts).get("meal")
+    if meal:
+        parts.append(f"meal {meal} EUR (limit {_meal_limit(facts)})")
+    capped = _capped_total(facts)
+    if capped:
+        parts.append(f"{capped} EUR within the {cfg.AUTO_APPROVAL_LIMIT} EUR limit")
+    return ", ".join(parts) or "no policy rule is broken"
+
+
 # --- data integrity: can we rely on what was read? ---------------------------------------
 
 def check_integrity(claim: Claim, facts: Facts) -> Iterator[Finding]:
@@ -86,9 +114,10 @@ def check_purpose(claim: Claim, facts: Facts) -> Iterator[Finding]:
     if _public_only(facts):
         return
     if not facts.purpose_is_clear:
-        yield Finding("R7-purpose", REJECT,
-                      f"No clear business purpose: \"{claim.description}\".")
-    if not facts.description_matches_document:
+        problem = ("No clear business purpose" if facts.description_matches_document
+                   else "No business purpose shown, the description does not match the document")
+        yield Finding("R7-purpose", REJECT, f"{problem}: \"{claim.description}\".")
+    elif not facts.description_matches_document:
         yield Finding("R7-mismatch", REVIEW, "The description does not match the document; "
                                              "check what was actually bought.")
 
@@ -96,10 +125,10 @@ def check_purpose(claim: Claim, facts: Facts) -> Iterator[Finding]:
 def check_meal(claim: Claim, facts: Facts) -> Iterator[Finding]:
     """Rule 1, per claim. Also covers a meal that is one line of a hotel bill."""
     meal = category_totals(facts).get("meal", Decimal(0))
-    with_client = facts.client_meal and bool(facts.client_name)
-    limit = cfg.CLIENT_MEAL_LIMIT if with_client else cfg.MEAL_LIMIT
+    limit = _meal_limit(facts)
     if meal > limit:
-        hint = " (no client name stated)" if facts.client_meal and not with_client else ""
+        unnamed = facts.client_meal and not facts.client_name
+        hint = " (no client name stated)" if unnamed else ""
         yield Finding("R1-meal", REJECT,
                       f"Meal of {meal} EUR exceeds the {limit} EUR limit{hint}.")
 
@@ -119,8 +148,7 @@ def check_accommodation(claim: Claim, facts: Facts) -> Iterator[Finding]:
 
 def check_auto_approval_limit(claim: Claim, facts: Facts) -> Iterator[Finding]:
     """Rule 4."""
-    totals = category_totals(facts)
-    capped = sum((totals.get(c, Decimal(0)) for c in cfg.CAPPED_CATEGORIES), Decimal(0))
+    capped = _capped_total(facts)
     if capped > cfg.AUTO_APPROVAL_LIMIT:
         yield Finding("R4-limit", REVIEW, f"{capped} EUR of equipment/software/services is "
                                           f"over {cfg.AUTO_APPROVAL_LIMIT} EUR; check that "
@@ -130,8 +158,8 @@ def check_auto_approval_limit(claim: Claim, facts: Facts) -> Iterator[Finding]:
 def check_concern(claim: Claim, facts: Facts) -> Iterator[Finding]:
     """The model's doubt never rejects anything; it only asks a person to look."""
     if facts.concern:
-        yield Finding("AI-concern", REVIEW, f"{facts.concern.rstrip('.')}. Check that this "
-                                            f"fits the stated purpose: "
+        yield Finding("AI-concern", REVIEW, f"{facts.concern.rstrip('.')}; check that this "
+                                            f"fits the stated purpose "
                                             f"\"{claim.description}\".")
 
 

@@ -1,0 +1,7 @@
+{
+  "meal_limit_eur": "30.00",
+  "client_meal_limit_eur": "80.00",
+  "night_limit_eur": "120.00",
+  "auto_approval_limit_eur": "200.00",
+  "amount_tolerance_eur": "0.00"
+}

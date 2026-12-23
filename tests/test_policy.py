@@ -3,7 +3,9 @@ import unittest
 from datetime import date
 
 from expense_pipeline.crosscheck import cross_check
-from expense_pipeline.models import Claim, Decision, Facts, LineItem, money
+from expense_pipeline.models import (Claim, Decision, Facts, Finding, LineItem, Severity,
+                                     money)
+from expense_pipeline.pipeline import explain
 from expense_pipeline.policy import decide, evaluate
 
 
@@ -86,6 +88,20 @@ class CrossChecks(unittest.TestCase):
         note = facts([item(-12, "software")], document_number="N2")
         found = cross_check({"1": invoice, "2": note}, {"1": b"a", "2": b"b"})
         self.assertEqual(found["1"][0].rule, "refunded")
+        self.assertIn("claim 1", found["2"][0].message)
+
+
+class Reasoning(unittest.TestCase):
+    def test_at_most_two_sentences(self):
+        f = facts([item(95)], concern="Odd hour.", purpose_is_clear=True,
+                  description_matches_document=False)
+        claim = Claim("1", "A", date(2026, 12, 2), money(90), "d", "d.pdf")
+        findings = evaluate(claim, f)
+        findings.append(Finding("x", Severity.REVIEW, "Third thing."))
+        self.assertEqual(explain(f, findings).count(". "), 1)
+
+    def test_approval_names_the_limit(self):
+        self.assertIn("meal 25.00 EUR (limit 30.00)", explain(facts([item(25)]), []))
 
 
 if __name__ == "__main__":

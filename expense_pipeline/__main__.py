@@ -50,7 +50,11 @@ def main(argv=None) -> int:
             return 2
         client = GeminiClient(key, model, RateLimiter(args.rpm))
 
-    claims = load_claims(args.data / "claims.csv")
+    try:
+        claims = load_claims(args.data / "claims.csv")
+    except (OSError, ValueError, ArithmeticError) as exc:
+        print(f"Cannot read the claims: {exc}", file=sys.stderr)
+        return 2
     extractor = Extractor(client, model, args.cache, use_cache=not args.no_cache)
     try:
         results = run(claims, args.data / "documents", extractor)

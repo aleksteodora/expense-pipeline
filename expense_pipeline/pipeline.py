@@ -11,7 +11,7 @@ from typing import Callable, Dict, List
 from .crosscheck import cross_check
 from .llm import FatalLLMError, LLMError
 from .models import Claim, Decision, Facts, Finding, Result, Severity
-from .policy import decide, evaluate, main_category
+from .policy import approval_basis, decide, evaluate, main_category
 
 
 def run(claims: List[Claim], documents: Path, extractor,
@@ -64,9 +64,18 @@ def explain(facts: Facts, findings: List[Finding]) -> str:
         # A rejection states why it was rejected. A reviewer gets everything there is to check.
         if decide(findings) == Decision.REJECTED:
             findings = [f for f in findings if f.severity == Severity.REJECT]
-        return " ".join(dict.fromkeys(f.message for f in findings))
+        first, *rest = dict.fromkeys(f.message for f in findings)
+        if not rest:
+            return first
+        # The assignment asks for one or two sentences: the rest share the second one.
+        return f"{first} Also: {'; '.join(m.rstrip('.') for m in rest)}."
     text = facts.explanation.rstrip(".")
-    return f"{text}. Within policy and matches the claimed amount."
+    return f"{text}. Approved: {approval_basis(facts)}; the amount matches the claim."
+
+
+def _spreadsheet_safe(text: str) -> str:
+    """Model text must not be executed as a formula when the CSV is opened in Excel."""
+    return "'" + text if text.startswith(("=", "+", "-", "@")) else text
 
 
 def write_results(results: List[Result], path: Path) -> None:
@@ -75,7 +84,7 @@ def write_results(results: List[Result], path: Path) -> None:
         writer.writerow(["id", "category", "amount_eur", "decision", "reasoning"])
         for r in results:
             writer.writerow([r.claim.id, r.category, f"{r.amount_eur:.2f}",
-                             r.decision.value, r.reasoning])
+                             r.decision.value, _spreadsheet_safe(r.reasoning)])
 
 
 def write_audit(results: List[Result], path: Path, model: str) -> None:

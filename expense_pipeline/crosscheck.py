@@ -50,6 +50,9 @@ def cross_check(facts: Dict[str, Facts], pdfs: Dict[str, bytes]) -> Dict[str, Li
                     "refunded", Severity.REVIEW,
                     f"Credit note in claim {note_id} appears to refund this invoice; check "
                     f"whether the money was returned before paying."))
+                found.setdefault(note_id, []).append(Finding(
+                    "refunds", Severity.REVIEW,
+                    f"The matching invoice from the same vendor is in claim {claim_id}."))
     return found
 
 
