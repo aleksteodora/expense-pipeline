@@ -70,6 +70,8 @@ def main(argv=None) -> int:
     write_audit(results, args.audit, model)
     counts = Counter(r.decision.value for r in results)
     print(f"\n{len(results)} claims: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
+    print(f"Model answers: {extractor.live_answers} live, "
+          f"{extractor.cached_answers} from cache")
     print(f"Results: {args.out}   Audit trail: {args.audit}")
     if failed:
         print(f"WARNING: {failed} document(s) could not be processed; run again to retry them.")

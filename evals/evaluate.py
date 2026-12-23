@@ -1,4 +1,4 @@
-"""Regression check: compare a results file with the hand-labelled expectations.
+"""Regression check: compare a results file with the expected answers.
 
     python -m evals.evaluate [results.csv]
 

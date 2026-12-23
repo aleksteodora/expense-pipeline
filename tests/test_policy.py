@@ -55,6 +55,13 @@ class PolicyBoundaries(unittest.TestCase):
         self.assertEqual(outcome(facts([item(10, alcohol=True)])), R)
         self.assertEqual(outcome(facts([item(10), item(5, alcohol=True)])), M)
 
+    def test_alcohol_does_not_use_up_the_meal_limit(self):
+        self.assertEqual(outcome(facts([item(28), item(10, alcohol=True)])), M)
+
+    def test_nothing_reimbursable_is_rejected(self):
+        only_excluded = [item(5, alcohol=True), item(5, "equipment", personal=True)]
+        self.assertEqual(outcome(facts(only_excluded)), R)
+
     def test_amount_must_match(self):
         self.assertEqual(outcome(facts([item(10)]), claimed=11), R)
 

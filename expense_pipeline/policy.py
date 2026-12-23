@@ -31,6 +31,16 @@ def _public_only(facts: Facts) -> bool:
     return all(item.transport_mode == "public" for item in facts.line_items)
 
 
+def _reimbursable(item: LineItem) -> bool:
+    return not (item.is_alcohol or item.is_personal)
+
+
+def _meal_total(facts: Facts) -> Decimal:
+    """Excluded items are deducted separately, so they do not use up the meal limit."""
+    return sum((i.amount for i in facts.line_items
+                if i.category == "meal" and _reimbursable(i)), Decimal(0))
+
+
 def _meal_limit(facts: Facts) -> Decimal:
     named_client = facts.client_meal and bool(facts.client_name)
     return cfg.CLIENT_MEAL_LIMIT if named_client else cfg.MEAL_LIMIT
@@ -50,7 +60,7 @@ def approval_basis(facts: Facts) -> str:
         parts.append("taxi used for business")
     parts += [f"{i.amount / i.nights:.2f} EUR per night (limit {cfg.NIGHT_LIMIT})"
               for i in facts.line_items if i.category == "accommodation" and i.nights > 0]
-    meal = category_totals(facts).get("meal")
+    meal = _meal_total(facts)
     if meal:
         parts.append(f"meal {meal} EUR (limit {_meal_limit(facts)})")
     capped = _capped_total(facts)
@@ -86,7 +96,7 @@ def _excluded(rule: str, label: str, facts: Facts, flagged: List[LineItem]) -> I
     if not flagged:
         return
     names = ", ".join(i.description for i in flagged)
-    if len(flagged) == len(facts.line_items):
+    if not any(_reimbursable(i) for i in facts.line_items):
         yield Finding(rule, REJECT, f"{label} not reimbursed: {names}.")
     else:
         amount = sum((i.amount for i in flagged), Decimal(0))
@@ -124,7 +134,7 @@ def check_purpose(claim: Claim, facts: Facts) -> Iterator[Finding]:
 
 def check_meal(claim: Claim, facts: Facts) -> Iterator[Finding]:
     """Rule 1, per claim. Also covers a meal that is one line of a hotel bill."""
-    meal = category_totals(facts).get("meal", Decimal(0))
+    meal = _meal_total(facts)
     limit = _meal_limit(facts)
     if meal > limit:
         unnamed = facts.client_meal and not facts.client_name

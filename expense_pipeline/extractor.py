@@ -115,6 +115,7 @@ class Extractor:
     def __init__(self, client, model: str, cache_dir: Path, use_cache: bool = True):
         self.client, self.model = client, model
         self.cache_dir, self.use_cache = cache_dir, use_cache
+        self.live_answers = self.cached_answers = 0
 
     def _cache_path(self, claim: Claim, pdf: bytes) -> Path:
         # Any change of model, prompt, schema, document or description is a cache miss.
@@ -127,7 +128,9 @@ class Extractor:
     def extract(self, claim: Claim, pdf: bytes) -> Facts:
         path = self._cache_path(claim, pdf)
         if self.use_cache and path.exists():
-            return parse_facts(json.loads(path.read_text(encoding="utf-8")))
+            facts = parse_facts(json.loads(path.read_text(encoding="utf-8")))
+            self.cached_answers += 1
+            return facts
         if self.client is None:
             raise LLMError("no cached model answer for this document (offline replay)")
         prompt = PROMPT + json.dumps(claim.description, ensure_ascii=False)
@@ -137,6 +140,7 @@ class Extractor:
         except InvalidResponse:
             raw = self.client.generate_json(prompt, pdf, SCHEMA)  # one more try
             facts = parse_facts(raw)
+        self.live_answers += 1
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(raw, ensure_ascii=False, indent=1), encoding="utf-8")
         return facts

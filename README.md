@@ -16,12 +16,16 @@ Requires Python 3.9+. No packages to install.
 3. Run:
 
 ```bash
-python -m expense_pipeline              # 40 documents, about 4 minutes on the free tier
-python -m expense_pipeline --replay     # offline, from cached model answers, no key needed
-python -m expense_pipeline --no-cache   # ask the model again
+python -m expense_pipeline --no-cache   # live run: every document goes to the model, ~4 min
+python -m expense_pipeline              # reuses cached answers, asks the model only for new ones
+python -m expense_pipeline --replay     # offline, cached answers only, no key needed
 python -m unittest -v                   # rules, retries, failures, offline regression
-python -m evals.evaluate results.csv    # compare with hand-labelled expectations
+python -m evals.evaluate results.csv    # compare with the expected answers
 ```
+
+The model's answers from the committed run are in `cache/`, so without `--no-cache` an unchanged
+checkout finishes in seconds and makes no API calls. Every run prints how many answers were live
+and how many came from the cache.
 
 Use `py` instead of `python` on Windows if needed. `--help` lists all options.
 
@@ -110,7 +114,7 @@ The policy leaves some cases open. These are explicit choices, easy to change:
 | No clear business purpose | REJECTED | rule 7 is a requirement |
 | Amount does not match | REJECTED | rule 8; the employee can resubmit correctly |
 | Only alcohol / personal items | REJECTED | nothing is reimbursable |
-| Mixed with alcohol / personal items | MANUAL_REVIEW | a person deducts that part |
+| Mixed with alcohol / personal items | MANUAL_REVIEW | a person deducts that part; limits apply to the rest |
 | Hotel bill with dinner and parking | rules applied per line | 120 EUR is a per-night limit |
 | Public transport | no purpose check | rule 2 says "always approved" |
 | Meal for several people | limit applies per claim | the policy gives no per-person limit |
@@ -121,8 +125,9 @@ The policy leaves some cases open. These are explicit choices, easy to change:
 
 ## Result of the committed run
 
-`results.csv` matches the hand labels on all 40 decisions, amounts and categories. This is not
-proof of generalisation: the labels and the prompt were written for this same set of documents.
+`results.csv` matches the expected answers in `evals/expected.csv` on all 40 decisions,
+amounts and categories. This is not proof of generalisation: the expected answers and the prompt
+were written for this same set of documents.
 
 ## Protection against regressions (bonus)
 
@@ -130,7 +135,8 @@ Implemented:
 
 - unit tests on the limit boundaries, retries and failure handling (no network),
 - `tests/test_regression.py` replays the committed model answers and compares every claim with
-  `evals/expected.csv`, so a change in the rules that alters any decision fails the tests without needing an API key.
+  `evals/expected.csv`, so a change in the rules that alters any decision fails the tests
+  without needing an API key.
 
 To change the prompt or model: run with `--no-cache` (or delete `cache/`, since a new prompt
 does not reuse old answers), run `python -m evals.evaluate results.csv`, and accept the change
