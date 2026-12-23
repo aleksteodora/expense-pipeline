@@ -1,0 +1,26 @@
+{
+ "vendor_name": "DesignKit Studio OÜ",
+ "vendor_tax_id": "EE102938475",
+ "document_number": "95558/2026",
+ "issue_date": "2026-12-11",
+ "currency": "EUR",
+ "total": 49.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "Icon pack license, single seat",
+   "amount": 49.0,
+   "category": "software",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  }
+ ],
+ "purpose_is_clear": true,
+ "client_meal": false,
+ "client_name": "",
+ "description_matches_document": true,
+ "concern": "",
+ "explanation": "This document is an invoice for a single-seat icon pack license."
+}

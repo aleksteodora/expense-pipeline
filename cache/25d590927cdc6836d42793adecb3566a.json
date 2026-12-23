@@ -1,0 +1,26 @@
+{
+ "vendor_name": "Coworking Hub Ljubljana d.o.o.",
+ "vendor_tax_id": "SI12345678",
+ "document_number": "45995/2026",
+ "issue_date": "2026-12-15",
+ "currency": "EUR",
+ "total": 35.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "Day pass, 15 Dec 2026",
+   "amount": 35.0,
+   "category": "services",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  }
+ ],
+ "purpose_is_clear": true,
+ "client_meal": false,
+ "client_name": "",
+ "description_matches_document": true,
+ "concern": "",
+ "explanation": "This document is an invoice from Coworking Hub Ljubljana d.o.o. for a day pass."
+}

@@ -1,0 +1,113 @@
+# AI expense processing pipeline
+
+Reads `claims.csv` and the PDF documents and writes `results.csv` with a category, amount,
+decision (`APPROVED`, `REJECTED`, `MANUAL_REVIEW`) and a readable reason for every claim.
+
+**Core idea: the model reads, the code decides.** An LLM is good at understanding messy
+documents and vague descriptions; it is a poor place to keep money limits. So the model only
+returns structured facts and judgments, and a small deterministic rule engine makes the decision.
+
+## How to run
+
+Requires Python 3.9+. No packages to install.
+
+1. Create a key at <https://aistudio.google.com/api-keys>.
+2. Copy `.env.example` to `.env` and set `GEMINI_API_KEY=...` (`.env` is git-ignored).
+3. Run:
+
+```bash
+python -m expense_pipeline              # 40 documents, about 4 minutes on the free tier
+python -m expense_pipeline --replay     # offline, from cached model answers, no key needed
+python -m expense_pipeline --no-cache   # ask the model again
+python -m unittest -v                   # rule, rate limit and retry tests
+python -m evals.evaluate results.csv    # compare with hand-labelled expectations
+```
+
+Use `py` instead of `python` on Windows if needed. `--help` lists all options.
+
+## Model and why
+
+Google Gemini, `gemini-flash-lite-latest` (override with `GEMINI_MODEL`):
+free tier with enough daily requests for this job, reads PDFs natively (so scanned receipts
+need no separate OCR step in the code), and supports schema-constrained JSON output. A small
+model is enough because it is not asked to apply the policy.
+
+## How a result is produced
+
+```
+claims.csv + PDF
+   -> extractor   one model call per claim: line items, flags, judgments (fixed JSON schema)
+   -> validation  types and values checked; invalid answer is retried once
+   -> policy      pure functions, one finding per broken or uncertain rule
+   -> crosscheck  rules that need all claims: duplicates, refunds
+   -> decision    strongest finding wins -> results.csv + output/audit.json
+```
+
+**Decision precedence:** mandatory review (duplicate, credit note) > rejection (a rule is
+clearly broken) > review (a human has to judge) > approval (no finding at all).
+
+**Who decides what**
+
+| Model (understanding) | Code (deterministic) |
+|---|---|
+| line items and their categories | limits and their boundaries |
+| alcohol / personal item flags | amount match, per-night price |
+| is the business purpose clear | duplicates and refunds |
+| does the description fit the document | final decision and reasoning text |
+| something implausible (time, date) | |
+
+**Engineering choices**
+
+- *Fail safe.* An error on one document never stops the run and never approves it; it becomes
+  `MANUAL_REVIEW`. A bad key stops the run immediately. If every document fails, the previous
+  results are not overwritten.
+- *Rate limits.* A sliding-window limiter (12 requests/min by default); 429 and 5xx are retried
+  with exponential backoff, jitter and the server's retry hint.
+- *Reproducibility.* Temperature 0, and answers are cached under a hash of model, prompt,
+  schema, description and PDF, so any change invalidates exactly what it should.
+- *Money* is `Decimal`, never float.
+- *Untrusted input.* Documents and descriptions are passed as data; the model has no field in
+  which to approve anything. The claimed amount is not sent to it, so it cannot be anchored by it.
+- *Auditability.* `output/audit.json` records the extracted facts and every rule that fired.
+
+## Interpretations of the policy
+
+The policy leaves some cases open. These are explicit choices, easy to change:
+
+| Case | Choice | Reason |
+|---|---|---|
+| No clear business purpose | REJECTED | rule 7 is a requirement |
+| Amount does not match | REJECTED | rule 8; the employee can resubmit correctly |
+| Only alcohol / personal items | REJECTED | nothing is reimbursable |
+| Mixed with alcohol / personal items | MANUAL_REVIEW | a person deducts that part |
+| Hotel bill with dinner and parking | rules applied per line | 120 EUR is a per-night limit |
+| Public transport | no purpose check | rule 2 says "always approved" |
+| Invoice later refunded by a credit note | MANUAL_REVIEW | paying it could mean paying nothing spent |
+| `other` category over 200 EUR | MANUAL_REVIEW | conservative reading of rule 4 |
+
+## Result of the committed run
+
+The live run with `gemini-flash-lite-latest` matched the hand labels on 40/40 decisions,
+amounts and categories, and recovered from several HTTP 503 responses on its own.
+This is not proof of generalisation: the labels and the prompt were written for this same
+set of documents.
+
+## Protection against regressions (bonus)
+
+Already here: unit tests on every limit boundary (no network), and `evals/expected.csv`, a
+labelled set of all 40 claims checked by `evals/evaluate.py` (non-zero exit on any difference,
+with wrong approvals highlighted, since they cost money).
+
+To change the prompt or model: run with `--no-cache`, run the evaluation, and accept the change
+only with zero new wrong approvals and no drop in decision accuracy. Next steps would be to run
+it in CI using cached answers, repeat live runs several times to measure instability, and add
+every case a reviewer overrides to the labelled set.
+
+## What I would improve with more time
+
+- A larger and harder labelled set (scans, photos, other currencies, injected instructions);
+  40 documents from one batch cannot show how well this generalises.
+- A second model pass only for low-confidence or rejected claims.
+- Near-duplicate detection (rescans, edited numbers) and a history across months.
+- Currency conversion at the document date.
+- A small review UI for the `MANUAL_REVIEW` queue.

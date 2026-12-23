@@ -1,0 +1,26 @@
+{
+ "vendor_name": "Sunce Hotel",
+ "vendor_tax_id": "103344556",
+ "document_number": "14246/2026",
+ "issue_date": "2026-12-11",
+ "currency": "EUR",
+ "total": 150.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "Conference room rental, 4 hours",
+   "amount": 150.0,
+   "category": "services",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  }
+ ],
+ "purpose_is_clear": true,
+ "client_meal": false,
+ "client_name": "",
+ "description_matches_document": true,
+ "concern": "",
+ "explanation": "This is an invoice from Sunce Hotel for conference room rental."
+}

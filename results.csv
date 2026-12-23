@@ -1,0 +1,41 @@
+id,category,amount_eur,decision,reasoning
+1,meal,22.00,REJECTED,"Alcohol not reimbursed: Draft beer 0.5 l, Plum brandy 0.03 l."
+2,software,480.00,MANUAL_REVIEW,480.00 EUR of equipment/software/services is over 200.00 EUR; check that the purchase was needed and pre-agreed.
+3,accommodation,110.00,APPROVED,This document is a hotel receipt for one night of accommodation. Within policy and matches the claimed amount.
+4,meal,60.00,APPROVED,"This document is a restaurant receipt for a meal consisting of fish, salad, and water. Within policy and matches the claimed amount."
+5,services,150.00,APPROVED,This is an invoice from Sunce Hotel for conference room rental. Within policy and matches the claimed amount.
+6,meal,25.00,APPROVED,This is a restaurant receipt for a lunch including food and beverages. Within policy and matches the claimed amount.
+7,software,80.00,APPROVED,This document is an invoice for a 12-month project management software license. Within policy and matches the claimed amount.
+8,meal,18.00,MANUAL_REVIEW,Same document also submitted in claim 23; check that it is paid only once.
+9,meal,95.00,REJECTED,Meal of 95.00 EUR exceeds the 80.00 EUR limit.
+10,equipment,90.00,REJECTED,"Personal items not reimbursed: Wireless game controller, Video game, sports simulation. No clear business purpose: ""Headset for online meetings""."
+11,services,60.00,REJECTED,"No clear business purpose: ""misc""."
+12,equipment,200.00,APPROVED,This is a receipt for office equipment purchased from Office Market d.o.o. Within policy and matches the claimed amount.
+13,transport,10.00,REJECTED,Claimed 30.00 EUR but the document shows 10.00 EUR.
+14,software,49.00,APPROVED,This document is an invoice for a single-seat icon pack license. Within policy and matches the claimed amount.
+15,equipment,-20.00,MANUAL_REVIEW,Credit note of -20.00 EUR; check which earlier expense it refunds and offset it.
+16,accommodation,115.00,APPROVED,This document is an invoice for a one-night hotel stay in Vienna. Within policy and matches the claimed amount.
+17,accommodation,140.00,APPROVED,"This is an invoice from Hotel Centar Lux for accommodation, dinner, and parking during a business trip. Within policy and matches the claimed amount."
+18,equipment,450.00,MANUAL_REVIEW,450.00 EUR of equipment/software/services is over 200.00 EUR; check that the purchase was needed and pre-agreed.
+19,meal,24.80,APPROVED,Receipt from The Brew Café for lunch items. Within policy and matches the claimed amount.
+20,transport,14.00,APPROVED,This is a taxi receipt for a ride in Novi Sad. Within policy and matches the claimed amount.
+21,services,40.00,MANUAL_REVIEW,Same document also submitted in claim 25; check that it is paid only once.
+22,accommodation,300.00,REJECTED,150.00 EUR per night exceeds the 120.00 EUR limit.
+23,meal,18.00,MANUAL_REVIEW,Same document also submitted in claim 8; check that it is paid only once.
+24,transport,9.00,APPROVED,This is a receipt for an airport bus single ticket from Airport Express Bus Kft. Within policy and matches the claimed amount.
+25,services,40.00,MANUAL_REVIEW,Same document also submitted in claim 21; check that it is paid only once.
+26,services,150.00,APPROVED,This document is an invoice for an online course and a technical book. Within policy and matches the claimed amount.
+27,services,100.00,APPROVED,This is an invoice for contract translation services. Within policy and matches the claimed amount.
+28,meal,40.00,REJECTED,Meal of 40.00 EUR exceeds the 30.00 EUR limit.
+29,other,45.00,REJECTED,"No clear business purpose: ""Expenses""."
+30,equipment,530.00,MANUAL_REVIEW,530.00 EUR of equipment/software/services is over 200.00 EUR; check that the purchase was needed and pre-agreed.
+31,services,35.00,APPROVED,This document is an invoice from Coworking Hub Ljubljana d.o.o. for a day pass. Within policy and matches the claimed amount.
+32,transport,12.00,APPROVED,This is a bus ticket for travel between Novi Sad and Belgrade. Within policy and matches the claimed amount.
+33,transport,12.00,MANUAL_REVIEW,"The taxi receipt is dated Saturday, 12 December 2026 at 03:10 AM. Check that this fits the stated purpose: ""Taxi, business meeting""."
+34,equipment,150.00,APPROVED,This document is a retail receipt for the purchase of a 24-inch Full HD monitor. Within policy and matches the claimed amount.
+35,software,-12.00,MANUAL_REVIEW,Credit note of -12.00 EUR; check which earlier expense it refunds and offset it.
+36,services,120.00,APPROVED,This is an invoice for workshop room rental. Within policy and matches the claimed amount.
+37,transport,59.90,APPROVED,This document is a train ticket for travel from Berlin to Hamburg. Within policy and matches the claimed amount.
+38,software,12.00,MANUAL_REVIEW,Credit note in claim 35 appears to refund this invoice; check whether the money was returned before paying.
+39,transport,30.00,APPROVED,This is a receipt for a monthly public transport pass. Within policy and matches the claimed amount.
+40,meal,6.00,APPROVED,This document is a bakery receipt for breakfast items purchased during a business trip. Within policy and matches the claimed amount.

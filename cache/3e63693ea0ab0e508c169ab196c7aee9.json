@@ -1,0 +1,35 @@
+{
+ "vendor_name": "Canal View Hotel",
+ "vendor_tax_id": "NL812345678B01",
+ "document_number": "86910/2026",
+ "issue_date": "2026-12-10",
+ "currency": "EUR",
+ "total": 300.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "Room, 1 night (08.12-09.12)",
+   "amount": 150.0,
+   "category": "accommodation",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 1
+  },
+  {
+   "description": "Room, 1 night (09.12-10.12)",
+   "amount": 150.0,
+   "category": "accommodation",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 1
+  }
+ ],
+ "purpose_is_clear": true,
+ "client_meal": false,
+ "client_name": "",
+ "description_matches_document": false,
+ "concern": "The invoice is for hotel accommodation, but the employee description mentions a client meeting without explicitly mentioning an overnight stay.",
+ "explanation": "This is a hotel invoice for two nights of accommodation in Amsterdam."
+}

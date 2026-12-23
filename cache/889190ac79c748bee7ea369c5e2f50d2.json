@@ -1,0 +1,26 @@
+{
+ "vendor_name": "Plus Agency",
+ "vendor_tax_id": "101122334",
+ "document_number": "51787/2026",
+ "issue_date": "2026-12-10",
+ "currency": "EUR",
+ "total": 60.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "Services as agreed",
+   "amount": 60.0,
+   "category": "services",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  }
+ ],
+ "purpose_is_clear": false,
+ "client_meal": false,
+ "client_name": "",
+ "description_matches_document": false,
+ "concern": "The claim description 'misc' is too vague to determine business purpose.",
+ "explanation": "This is an invoice from Plus Agency for general services."
+}

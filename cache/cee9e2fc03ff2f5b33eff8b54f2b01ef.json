@@ -1,0 +1,35 @@
+{
+ "vendor_name": "Zlatni Klas Bakery",
+ "vendor_tax_id": "102211009",
+ "document_number": "54599/2026",
+ "issue_date": "2026-12-11",
+ "currency": "EUR",
+ "total": 6.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "Cheese pastry",
+   "amount": 3.0,
+   "category": "meal",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  },
+  {
+   "description": "Yogurt 0.5 l",
+   "amount": 3.0,
+   "category": "meal",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  }
+ ],
+ "purpose_is_clear": true,
+ "client_meal": false,
+ "client_name": "",
+ "description_matches_document": true,
+ "concern": "",
+ "explanation": "This document is a bakery receipt for breakfast items purchased during a business trip."
+}

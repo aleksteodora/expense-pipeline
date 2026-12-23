@@ -1,0 +1,35 @@
+{
+ "vendor_name": "Hmelj Pub",
+ "vendor_tax_id": "107788990",
+ "document_number": "25831/2026",
+ "issue_date": "2026-12-04",
+ "currency": "EUR",
+ "total": 22.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "Draft beer 0.5 l",
+   "amount": 12.0,
+   "category": "meal",
+   "transport_mode": "none",
+   "is_alcohol": true,
+   "is_personal": false,
+   "nights": 0
+  },
+  {
+   "description": "Plum brandy 0.03 l",
+   "amount": 10.0,
+   "category": "meal",
+   "transport_mode": "none",
+   "is_alcohol": true,
+   "is_personal": false,
+   "nights": 0
+  }
+ ],
+ "purpose_is_clear": true,
+ "client_meal": true,
+ "client_name": "Beta Ltd",
+ "description_matches_document": true,
+ "concern": "The receipt consists entirely of alcoholic beverages (beer and brandy) without any food items.",
+ "explanation": "This is a bar receipt for drinks containing only alcohol."
+}

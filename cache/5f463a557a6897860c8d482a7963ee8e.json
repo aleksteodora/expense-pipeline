@@ -1,0 +1,26 @@
+{
+ "vendor_name": "Taxi Brzi d.o.o.",
+ "vendor_tax_id": "103322110",
+ "document_number": "27804/2026",
+ "issue_date": "2026-12-12",
+ "currency": "EUR",
+ "total": 12.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "Ride: Laze Teleckog - Liman 4",
+   "amount": 12.0,
+   "category": "transport",
+   "transport_mode": "taxi",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  }
+ ],
+ "purpose_is_clear": true,
+ "client_meal": false,
+ "client_name": "",
+ "description_matches_document": true,
+ "concern": "The taxi receipt is dated Saturday, 12 December 2026 at 03:10 AM.",
+ "explanation": "This is a taxi receipt for a ride on December 12, 2026."
+}

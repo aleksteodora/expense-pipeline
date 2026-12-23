@@ -1,0 +1,26 @@
+{
+ "vendor_name": "Rec Translation Agency",
+ "vendor_tax_id": "109988776",
+ "document_number": "54791/2026",
+ "issue_date": "2026-12-14",
+ "currency": "EUR",
+ "total": 100.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "Contract translation Serbian to English, per page",
+   "amount": 100.0,
+   "category": "services",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  }
+ ],
+ "purpose_is_clear": true,
+ "client_meal": false,
+ "client_name": "",
+ "description_matches_document": true,
+ "concern": "",
+ "explanation": "This is an invoice for contract translation services."
+}

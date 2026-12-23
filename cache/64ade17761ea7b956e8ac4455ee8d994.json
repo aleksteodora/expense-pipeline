@@ -1,0 +1,35 @@
+{
+ "vendor_name": "Mix Store",
+ "vendor_tax_id": "100099887",
+ "document_number": "29461/2026",
+ "issue_date": "2026-12-13",
+ "currency": "EUR",
+ "total": 45.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "Item 1",
+   "amount": 30.0,
+   "category": "other",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  },
+  {
+   "description": "Item 2",
+   "amount": 15.0,
+   "category": "other",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  }
+ ],
+ "purpose_is_clear": false,
+ "client_meal": false,
+ "client_name": "",
+ "description_matches_document": true,
+ "concern": "The items are generic and the purpose of purchase is unclear.",
+ "explanation": "This is a store receipt for general items purchased from Mix Store."
+}

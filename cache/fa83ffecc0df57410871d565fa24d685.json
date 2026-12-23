@@ -1,0 +1,44 @@
+{
+ "vendor_name": "Dunavska Terasa Restaurant",
+ "vendor_tax_id": "107711223",
+ "document_number": "58928/2026",
+ "issue_date": "2026-12-02",
+ "currency": "EUR",
+ "total": 95.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "Beef steak",
+   "amount": 66.0,
+   "category": "meal",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  },
+  {
+   "description": "Chocolate souffle",
+   "amount": 21.0,
+   "category": "meal",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  },
+  {
+   "description": "Water 0.75 l",
+   "amount": 8.0,
+   "category": "meal",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  }
+ ],
+ "purpose_is_clear": true,
+ "client_meal": true,
+ "client_name": "Delta Ltd",
+ "description_matches_document": true,
+ "concern": "",
+ "explanation": "This is a restaurant receipt for a lunch with a client."
+}

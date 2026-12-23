@@ -1,0 +1,26 @@
+{
+ "vendor_name": "TechShop d.o.o.",
+ "vendor_tax_id": "108221344",
+ "document_number": "1552/2026",
+ "issue_date": "2026-12-03",
+ "currency": "EUR",
+ "total": 150.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "24\" Full HD monitor",
+   "amount": 150.0,
+   "category": "equipment",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  }
+ ],
+ "purpose_is_clear": true,
+ "client_meal": false,
+ "client_name": "",
+ "description_matches_document": true,
+ "concern": "",
+ "explanation": "This document is a retail receipt for the purchase of a 24-inch Full HD monitor."
+}

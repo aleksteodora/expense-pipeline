@@ -1,0 +1,44 @@
+{
+ "vendor_name": "Mala Kuhinja Bistro",
+ "vendor_tax_id": "108877665",
+ "document_number": "2564/2026",
+ "issue_date": "2026-12-14",
+ "currency": "EUR",
+ "total": 25.0,
+ "is_credit_note": false,
+ "line_items": [
+  {
+   "description": "Vegetable pasta",
+   "amount": 14.0,
+   "category": "meal",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  },
+  {
+   "description": "Greek salad",
+   "amount": 7.0,
+   "category": "meal",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  },
+  {
+   "description": "Lemonade",
+   "amount": 4.0,
+   "category": "meal",
+   "transport_mode": "none",
+   "is_alcohol": false,
+   "is_personal": false,
+   "nights": 0
+  }
+ ],
+ "purpose_is_clear": true,
+ "client_meal": false,
+ "client_name": "",
+ "description_matches_document": true,
+ "concern": "",
+ "explanation": "This is a restaurant receipt for a lunch including food and beverages."
+}
